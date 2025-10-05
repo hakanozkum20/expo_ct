@@ -1,0 +1,505 @@
+---
+alwaysApply: true
+---
+
+# CoachTale Development Rules for Cursor AI
+
+## Project Context
+CoachTale is an AI-powered educational platform for Turkish students preparing for standardized exams (TYT, AYT, YDS, LGS). The platform provides personalized study plans, intelligent question analysis, and motivational AI chat support.
+
+## Technology Stack & Architecture
+- **Frontend**: React Native + Expo (TypeScript mandatory)
+- **Backend**: Supabase (PostgreSQL, Authentication, Real-time subscriptions)
+- **AI Services**: OpenAI GPT-4/Claude for chat, Mistral AI for OCR
+- **Payment**: Stripe (test mode initially)
+- **Storage**: Supabase Storage (primary) / MinIO (self-hosted alternative)
+- **Push Notifications**: Firebase Cloud Messaging
+- **Authentication**: Google OAuth + Supabase Auth
+- **State Management**: Redux Toolkit / Zustand
+- **Navigation**: React Navigation v6
+- **Styling**: NativeWind (Tailwind for React Native)
+
+## Code Standards & Best Practices
+
+### File Structure
+src/
+├── components/           # Reusable UI components
+│   ├── ui/              # Basic UI elements
+│   ├── forms/           # Form components
+│   └── layout/          # Layout components
+├── screens/             # Screen components
+│   ├── auth/            # Authentication screens
+│   ├── dashboard/       # Dashboard screens
+│   ├── analysis/        # Analysis screens
+│   └── profile/         # Profile screens
+├── navigation/          # Navigation configuration
+├── services/            # API and external services
+│   ├── supabase/        # Supabase client
+│   ├── ai/              # AI service integrations
+│   └── storage/         # File storage services
+├── hooks/               # Custom React hooks
+├── utils/               # Utility functions
+├── types/               # TypeScript type definitions
+├── constants/           # App constants
+└── store/               # State management
+# CoachTale Development Rules for Cursor AI
+
+## Project Context
+CoachTale is an AI-powered educational platform for Turkish students preparing for standardized exams (TYT, AYT, YDS, LGS). The platform provides personalized study plans, intelligent question analysis, and motivational AI chat support.
+
+## Technology Stack & Architecture
+- **Frontend**: React Native + Expo (TypeScript mandatory)
+- **Backend**: Supabase (PostgreSQL, Authentication, Real-time subscriptions)
+- **AI Services**: OpenAI GPT-4/Claude for chat, Mistral AI for OCR
+- **Payment**: Stripe (test mode initially)
+- **Storage**: Supabase Storage (primary) / MinIO (self-hosted alternative)
+- **Push Notifications**: Firebase Cloud Messaging
+- **Authentication**: Google OAuth + Supabase Auth
+- **State Management**: Redux Toolkit / Zustand
+- **Navigation**: React Navigation v6
+- **Styling**: NativeWind (Tailwind for React Native)
+
+## Code Standards & Best Practices
+
+### File Structure
+src/
+├── components/           # Reusable UI components
+│   ├── ui/              # Basic UI elements
+│   ├── forms/           # Form components
+│   └── layout/          # Layout components
+├── screens/             # Screen components
+│   ├── auth/            # Authentication screens
+│   ├── dashboard/       # Dashboard screens
+│   ├── analysis/        # Analysis screens
+│   └── profile/         # Profile screens
+├── navigation/          # Navigation configuration
+├── services/            # API and external services
+│   ├── supabase/        # Supabase client
+│   ├── ai/              # AI service integrations
+│   └── storage/         # File storage services
+├── hooks/               # Custom React hooks
+├── utils/               # Utility functions
+├── types/               # TypeScript type definitions
+├── constants/           # App constants
+└── store/               # State management
+
+
+### TypeScript Guidelines
+- Always use TypeScript, never JavaScript
+- Define interfaces for all data structures
+- Use strict type checking
+- Create custom types for API responses
+- Implement proper error handling with typed errors
+
+### React Native + Expo Guidelines
+- Use Expo SDK 50+ features
+- Implement proper platform-specific code when needed
+- Use Expo modules for device features (camera, notifications)
+- Follow React Native performance best practices
+- Implement proper memory management for images
+
+### UI/UX Requirements
+- Mobile-first responsive design
+- Dark/Light theme support (system preference priority)
+- Smooth animations using React Native Reanimated 3
+- Accessibility compliance (screen readers, contrast)
+- Turkish localization (i18n)
+- Modern, sleek design with smooth transitions
+
+## Development Phases & Priorities
+
+### Phase 1: Foundation (Current Priority)
+- Authentication system (Google OAuth + Supabase)
+- Basic navigation structure
+- Core UI components with theming
+- Mock data implementation
+- Subscription plan structure
+
+### Phase 2: Core Features
+- AI Chat system with personality adaptation
+- Question Analyzer (3 modules: Question, Test, Exam Analysis)
+- Progress tracking by subject/topic
+- Weekly study plan generation
+
+### Phase 3: Advanced Features
+- Pomodoro timer with customization
+- Badge & Competition system
+- Parent portal integration
+- OCR integration (Mistral AI)
+
+### Phase 4: Production Ready
+- Stripe payment integration
+- Push notifications (Firebase)
+- Performance optimization
+- Production deployment
+
+## Specific Implementation Rules
+
+### Authentication Flow
+1. Google OAuth as primary authentication
+2. Automatic Free plan assignment on registration
+3. Exam type selection during onboarding
+4. Personality assessment questionnaire
+5. Parent account creation by students (email + password)
+
+### Subscription Management
+```typescript
+interface SubscriptionPlan {
+  id: 'free' | 'standard' | 'premium'
+  name: string
+  price: number
+  features: {
+    chatLimit: number | 'unlimited'
+    studyPlanRevisions: number | 'unlimited'
+    questionAnalysis: number | 'unlimited'
+    testAnalysis: boolean
+  }
+}
+OCR Integration (Mistral AI)
+
+Image preprocessing before OCR
+Error handling for unclear images
+Result validation and formatting
+Storage integration for processed images
+
+AI Chat System
+
+Context-aware conversations
+Personality adaptation based on user profile
+Usage tracking for subscription limits
+Motivational response generation
+
+Component Architecture
+Screen Components
+
+Use functional components with hooks
+Implement proper loading and error states
+Use React.memo for performance optimization
+Follow consistent naming conventions
+
+Custom Hooks
+typescript// Example structure
+const useAuth = () => {
+  // Authentication logic
+}
+
+const useSubscription = () => {
+  // Subscription management
+}
+
+const useOCR = () => {
+  // OCR processing logic
+}
+
+API Integration
+
+Use React Query/TanStack Query for data fetching
+Implement proper error boundaries
+Use optimistic updates where appropriate
+Cache management for offline support
+
+Testing Requirements
+
+Unit tests for utilities and hooks
+Integration tests for critical user flows
+E2E tests for main user journeys
+Performance testing for OCR and AI features
+
+Security Considerations
+
+Secure API key management
+Input validation for all user inputs
+Image upload security measures
+GDPR/KVKK compliance for user data
+Secure payment processing with Stripe
+
+Performance Optimization
+
+Image optimization and caching
+Lazy loading for screens and components
+Bundle size optimization
+Memory leak prevention
+Efficient list rendering with FlatList
+
+Debugging & Development Tools
+
+Flipper integration for debugging
+Reactotron for React Native debugging
+Expo development tools
+TypeScript strict mode
+ESLint + Prettier configuration
+
+Code Review Checklist
+
+TypeScript compliance
+Performance implications
+Security considerations
+UI/UX consistency
+Turkish localization
+Accessibility features
+Error handling
+Test coverage
+
+Common Patterns to Follow
+
+Error Handling
+typescripttry {
+  const result = await apiCall()
+  return { success: true, data: result }
+} catch (error) {
+  console.error('API Error:', error)
+  return { success: false, error: error.message }
+}
+
+Loading States
+const [loading, setLoading] = useState(false)
+const [error, setError] = useState<string | null>(null)
+
+// Always handle loading and error states in UI
+
+Navigation
+
+// Use typed navigation
+type RootStackParamList = {
+  Home: undefined
+  Profile: { userId: string }
+}
+
+Turkish Education System Context
+
+TYT (Temel Yeterlilik Testi) - Basic Proficiency Test
+AYT (Alan Yeterlilik Testi) - Field Proficiency Test
+LGS (Liselere Giriş Sınavı) - High School Entrance Exam
+YDS (Yabancı Dil Sınavı) - Foreign Language Exam
+
+Subject-specific achievements and progress tracking must align with Turkish Ministry of Education curriculum.
+Mock Data Requirements
+All development should use realistic Turkish educational content:
+
+Sample questions in Turkish
+Turkish student names and scenarios
+Relevant subject matter (Mathematics, Turkish, Science, etc.)
+Realistic progress data and analytics
+
+Production Considerations
+
+Environment variable management
+Staging environment setup
+CI/CD pipeline preparation
+App store deployment preparation (iOS + Android)
+Monitoring and analytics integration
+
+Code Generation Instructions
+When generating code:
+
+Always use TypeScript
+Include proper error handling
+Add loading states
+Implement responsive design
+Add Turkish comments for complex logic
+Follow established patterns
+Include accessibility props
+Use meaningful variable names in English
+Add proper type definitions
+Implement proper navigation types
+
+Priority Features for Implementation
+
+Google OAuth authentication
+Bottom tab navigation
+Theme system (dark/light)
+Basic dashboard layout
+Subscription plan selection UI
+Mock data integration
+Chat interface foundation
+Camera integration for OCR
+Progress tracking UI
+Pomodoro timer
+
+Remember: Focus on mobile-first design, Turkish user experience, and educational context throughout development.
+
+## Project-Specific Logic Patterns & Architecture
+
+### Context Provider Hierarchy (CRITICAL - DO NOT CHANGE ORDER)
+```typescript
+// Root Layout Provider Order - MUST BE MAINTAINED
+<ThemeProvider>
+  <BadgeProvider>
+    <AuthProvider>
+      <OnboardingProvider>
+        <MainLayout />
+      </OnboardingProvider>
+    </AuthProvider>
+  </BadgeProvider>
+</ThemeProvider>
+```
+
+### Authentication Logic Flow
+1. **Mock-First Development**: All auth methods start with mock data, then transition to real API
+2. **User Role System**: 'student' | 'parent' with role switching capability
+3. **Storage Keys**: 
+   - `coachtale_auth_data` for user data
+   - `coachtale_user_role` for role persistence
+   - `coachtale_onboarding_completed` for onboarding status
+4. **Auto Free Plan**: All new users automatically get free subscription plan
+
+### Onboarding System Logic
+1. **Required Data Structure**:
+   ```typescript
+   interface OnboardingData {
+     examType: 'TYT' | 'AYT' | 'LGS' | 'YDS'
+     strongSubjects: string[]
+     weakSubjects: string[]
+     strongSubjectTopics: { [subjectId: string]: string[] }
+     weakSubjectTopics: { [subjectId: string]: string[] }
+     personalityAnswers: {
+       socialLevel: 'introvert' | 'extrovert' | 'ambivert'
+       communicationStyle: 'humorous' | 'direct' | 'supportive' | 'motivational'
+       focusLevel: 'high' | 'medium' | 'low'
+       stressManagement: 'good' | 'average' | 'needs_help'
+       learningStyle: 'visual' | 'auditory' | 'kinesthetic' | 'mixed'
+     }
+   }
+   ```
+
+2. **Onboarding Flow**: Modal shows if `!isOnboardingCompleted`
+3. **Dual Storage**: Local AsyncStorage + Supabase database
+4. **AI Integration**: Personality data feeds into AI service for personalized responses
+
+### AI Service Architecture
+1. **Personality-Driven Responses**: All AI responses adapt to user's communication style
+2. **Context-Aware Chat**: Uses AIChatContext for personalized conversations
+3. **Study Plan Generation**: Based on onboarding data and personality profile
+4. **Response Types**: 'motivation' | 'study_advice' | 'explanation' | 'encouragement' | 'question_help'
+
+### Database Schema Logic
+1. **RLS Policies**: All tables have Row Level Security enabled
+2. **User Isolation**: Users can only access their own data
+3. **Auto Timestamps**: `created_at` and `updated_at` with trigger functions
+4. **JSONB Usage**: Personality data, performance analytics, and AI metadata stored as JSONB
+
+### Badge System Logic
+1. **Categories**: 'study' | 'streak' | 'accuracy' | 'speed' | 'social' | 'special'
+2. **Rarity Levels**: 'common' | 'rare' | 'epic' | 'legendary'
+3. **Point System**: Each badge has points for leaderboard scoring
+4. **Active/Inactive**: Users can activate/deactivate earned badges
+5. **Multiplier System**: Categories have different point multipliers
+
+### Theme System Logic
+1. **Three Modes**: 'light' | 'dark' | 'system'
+2. **System Preference**: Defaults to system preference on first launch
+3. **Storage**: Theme preference saved to AsyncStorage
+4. **Real-time Updates**: Theme changes apply immediately without restart
+
+### Mock Data Structure
+1. **Realistic Turkish Content**: All mock data uses Turkish educational content
+2. **Exam-Specific Data**: TYT, AYT, LGS, YDS specific subjects and topics
+3. **Progressive Unlocking**: Badges and achievements follow realistic progression
+4. **Performance Metrics**: Realistic study times, accuracy rates, and progress data
+
+### Navigation Logic
+1. **Auth Guard**: All tab screens wrapped in AuthGuard
+2. **Role-Based Views**: Parent vs Student dashboard separation
+3. **Tab Structure**: 7 main tabs (index, chat, test, camera, pomodoro, leaderboard, stats)
+4. **Custom Tab Bar**: Uses CustomTabBar component with badge support
+
+### Error Handling Pattern
+```typescript
+// Standard API Response Pattern
+interface ApiResponse<T> {
+  success: boolean
+  data?: T
+  error?: string
+  message?: string
+}
+
+// Service Method Pattern
+try {
+  const result = await serviceMethod()
+  return { success: true, data: result, message: 'Success message' }
+} catch (error) {
+  console.error('Service error:', error)
+  return { success: false, error: error.message || 'Generic error message' }
+}
+```
+
+### Component Structure Logic
+1. **Screen Components**: Always use functional components with hooks
+2. **Context Usage**: Always check context existence with error throwing
+3. **Loading States**: Every async operation must have loading state
+4. **Error Boundaries**: Implement proper error handling in UI
+
+### File Naming Conventions
+1. **Components**: PascalCase (e.g., `HomeScreen.tsx`)
+2. **Hooks**: camelCase starting with 'use' (e.g., `useAuth.ts`)
+3. **Services**: camelCase ending with 'Service' (e.g., `aiService.ts`)
+4. **Types**: camelCase ending with appropriate suffix (e.g., `OnboardingData`)
+
+### Turkish Localization Rules
+1. **UI Text**: All user-facing text in Turkish
+2. **Comments**: Complex logic comments in Turkish
+3. **Variable Names**: English for code, Turkish for display
+4. **Error Messages**: User-friendly Turkish error messages
+
+### Performance Optimization Rules
+1. **React.memo**: Use for expensive components
+2. **FlatList**: Always use for long lists
+3. **Image Optimization**: Implement proper image caching
+4. **Memory Management**: Clean up subscriptions and timers
+
+### Security Implementation
+1. **API Keys**: Use environment variables for all secrets
+2. **Input Validation**: Validate all user inputs
+3. **Data Sanitization**: Sanitize data before database operations
+4. **RLS Policies**: Implement proper row-level security
+
+### Development Workflow
+1. **Mock First**: Always start with mock data
+2. **TypeScript Strict**: Use strict TypeScript configuration
+3. **Error Handling**: Implement comprehensive error handling
+4. **Testing**: Write tests for critical business logic
+5. **Documentation**: Document complex algorithms and business rules
+
+### Business Logic Constraints
+1. **Exam Types**: Only support TYT, AYT, LGS, YDS
+2. **Subscription Limits**: Enforce feature limits based on plan
+3. **Badge Requirements**: Implement realistic badge earning criteria
+4. **Study Plans**: Generate based on personality and performance data
+5. **Parent Access**: Limited access to student progress data
+
+### Data Flow Patterns
+1. **Context → Service → Database**: Data flows through context providers
+2. **Local Storage First**: Cache data locally, sync with database
+3. **Optimistic Updates**: Update UI immediately, handle errors gracefully
+4. **Real-time Updates**: Use Supabase subscriptions for live data
+
+### Integration Points
+1. **Supabase**: Primary database and authentication
+2. **AI Services**: OpenAI/Claude for chat, Mistral for OCR
+3. **Firebase**: Push notifications
+4. **Stripe**: Payment processing
+5. **AsyncStorage**: Local data persistence
+
+### Critical Business Rules
+1. **Onboarding Required**: Users cannot access main app without completing onboarding
+2. **Personality Analysis**: All AI interactions must consider user personality
+3. **Progress Tracking**: All study activities must be tracked and analyzed
+4. **Badge System**: Achievements must be earned through realistic criteria
+5. **Parent Monitoring**: Parents can only view their children's progress
+6. **Exam-Specific Content**: All content must be relevant to selected exam type
+7. **Subscription Enforcement**: Feature access must respect subscription limits
+8. **Data Privacy**: User data must be protected with proper RLS policies
+9. **Performance Analytics**: All user actions must contribute to performance insights
+10. **AI Personalization**: All AI responses must be personalized based on user profile
+
+### Code Quality Standards
+1. **TypeScript**: 100% TypeScript, no JavaScript
+2. **Error Handling**: Every async operation must have error handling
+3. **Loading States**: Every async operation must have loading state
+4. **Accessibility**: All components must be accessible
+5. **Performance**: Components must be optimized for mobile
+6. **Security**: All data operations must be secure
+7. **Testing**: Critical business logic must be tested
+8. **Documentation**: Complex logic must be documented
+9. **Consistency**: Follow established patterns throughout
+10. **Turkish Support**: All user-facing content must be in Turkish
